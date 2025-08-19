@@ -1,0 +1,240 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(212 15% 15%);
+  --card: hsl(210 40% 98%);
+  --card-foreground: hsl(212 15% 15%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(212 15% 15%);
+  --primary: hsl(207 90% 54%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(212 15% 15%);
+  --secondary-foreground: hsl(0 0% 100%);
+  --muted: hsl(210 40% 96%);
+  --muted-foreground: hsl(212 15% 15%);
+  --accent: hsl(210 40% 94%);
+  --accent-foreground: hsl(207 90% 54%);
+  --destructive: hsl(5 84% 63%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(214 32% 91%);
+  --input: hsl(214 32% 91%);
+  --ring: hsl(207 90% 54%);
+  --chart-1: hsl(207 90% 54%);
+  --chart-2: hsl(142 76% 36%);
+  --chart-3: hsl(35 91% 56%);
+  --chart-4: hsl(142 69% 58%);
+  --chart-5: hsl(336 75% 40%);
+  --sidebar: hsl(210 40% 98%);
+  --sidebar-foreground: hsl(212 15% 15%);
+  --sidebar-primary: hsl(207 90% 54%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(210 40% 94%);
+  --sidebar-accent-foreground: hsl(207 90% 54%);
+  --sidebar-border: hsl(214 32% 91%);
+  --sidebar-ring: hsl(207 90% 54%);
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: 'SF Mono', Menlo, monospace;
+  --radius: 0.75rem;
+  
+  /* Apple-inspired custom colors */
+  --apple-blue: hsl(207 90% 54%);
+  --apple-gray: hsl(210 11% 96%);
+  --apple-dark: hsl(220 9% 12%);
+  --apple-green: hsl(142 76% 36%);
+  --apple-orange: hsl(35 91% 56%);
+  --apple-red: hsl(5 84% 63%);
+}
+
+.dark {
+  --background: hsl(220 9% 12%);
+  --foreground: hsl(210 40% 98%);
+  --card: hsl(220 13% 18%);
+  --card-foreground: hsl(210 40% 98%);
+  --popover: hsl(220 9% 12%);
+  --popover-foreground: hsl(210 40% 98%);
+  --primary: hsl(207 90% 54%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(215 27% 32%);
+  --secondary-foreground: hsl(210 40% 98%);
+  --muted: hsl(220 13% 18%);
+  --muted-foreground: hsl(215 20% 65%);
+  --accent: hsl(216 34% 17%);
+  --accent-foreground: hsl(207 90% 54%);
+  --destructive: hsl(5 84% 63%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(215 27% 32%);
+  --input: hsl(215 27% 32%);
+  --ring: hsl(207 90% 54%);
+  --chart-1: hsl(207 90% 54%);
+  --chart-2: hsl(142 76% 36%);
+  --chart-3: hsl(35 91% 56%);
+  --chart-4: hsl(142 69% 58%);
+  --chart-5: hsl(336 75% 40%);
+  --sidebar: hsl(220 13% 18%);
+  --sidebar-foreground: hsl(210 40% 98%);
+  --sidebar-primary: hsl(207 90% 54%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(216 34% 17%);
+  --sidebar-accent-foreground: hsl(207 90% 54%);
+  --sidebar-border: hsl(215 27% 32%);
+  --sidebar-ring: hsl(207 90% 54%);
+  
+  /* Apple-inspired dark mode colors */
+  --apple-blue: hsl(207 90% 54%);
+  --apple-gray: hsl(220 13% 18%);
+  --apple-dark: hsl(210 40% 98%);
+  --apple-green: hsl(142 76% 36%);
+  --apple-orange: hsl(35 91% 56%);
+  --apple-red: hsl(5 84% 63%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .text-apple-blue {
+    color: var(--apple-blue);
+  }
+  
+  .bg-apple-blue {
+    background-color: var(--apple-blue);
+  }
+  
+  .text-apple-gray {
+    color: var(--apple-gray);
+  }
+  
+  .bg-apple-gray {
+    background-color: var(--apple-gray);
+  }
+  
+  .text-apple-dark {
+    color: var(--apple-dark);
+  }
+  
+  .bg-apple-dark {
+    background-color: var(--apple-dark);
+  }
+  
+  .text-apple-green {
+    color: var(--apple-green);
+  }
+  
+  .bg-apple-green {
+    background-color: var(--apple-green);
+  }
+  
+  .text-apple-orange {
+    color: var(--apple-orange);
+  }
+  
+  .bg-apple-orange {
+    background-color: var(--apple-orange);
+  }
+  
+  .text-apple-red {
+    color: var(--apple-red);
+  }
+  
+  .bg-apple-red {
+    background-color: var(--apple-red);
+  }
+
+  /* Mobile-first responsive utilities */
+  @screen sm {
+    .mobile-grid-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @screen lg {
+    .desktop-grid-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  /* Responsive text scaling */
+  .text-responsive-xl {
+    @apply text-lg;
+  }
+
+  @screen lg {
+    .text-responsive-xl {
+      @apply text-2xl;
+    }
+  }
+
+  .text-responsive-lg {
+    @apply text-base;
+  }
+
+  @screen lg {
+    .text-responsive-lg {
+      @apply text-xl;
+    }
+  }
+
+  /* Container max-widths for different screens */
+  .container-responsive {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  @screen sm {
+    .container-responsive {
+      max-width: 640px;
+    }
+  }
+
+  @screen md {
+    .container-responsive {
+      max-width: 768px;
+    }
+  }
+
+  @screen lg {
+    .container-responsive {
+      max-width: 1024px;
+    }
+  }
+
+  @screen xl {
+    .container-responsive {
+      max-width: 1280px;
+    }
+  }
+
+  /* Mobile-friendly touch targets */
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Safe area handling for mobile devices */
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+

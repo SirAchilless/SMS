@@ -1,0 +1,711 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BarberPro - Shop Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'apple-blue': '#007AFF',
+                        'apple-gray': '#F5F5F7',
+                        'apple-dark': '#1D1D1F',
+                        'apple-green': '#34C759',
+                        'apple-orange': '#FF9500',
+                        'apple-red': '#FF3B30'
+                    },
+                    fontFamily: {
+                        'apple': ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'Segoe UI', 'Roboto', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-apple-gray font-apple text-apple-dark">
+
+<!-- @COMPONENT: Layout [main app layout with sidebar and content area] -->
+<div class="flex h-screen overflow-hidden">
+    
+    <!-- @COMPONENT: Sidebar [navigation sidebar] -->
+    <div class="w-64 bg-white shadow-sm border-r border-gray-200 flex flex-col">
+        <!-- Logo/Header -->
+        <div class="p-6 border-b border-gray-100">
+            <h1 class="text-2xl font-bold text-apple-blue">BarberPro</h1>
+            <p class="text-sm text-gray-500 mt-1">Shop Management</p>
+        </div>
+        
+        <!-- Navigation Menu -->
+        <nav class="flex-1 p-4">
+            <div class="space-y-2">
+                <a href="#" class="flex items-center px-4 py-3 bg-apple-blue text-white rounded-xl transition-all duration-200" data-section="dashboard">
+                    <i class="fas fa-chart-line mr-3"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-xl transition-all duration-200" data-section="appointments">
+                    <i class="fas fa-calendar-alt mr-3"></i>
+                    <span>Appointments</span>
+                </a>
+                <a href="#" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-xl transition-all duration-200" data-section="customers">
+                    <i class="fas fa-users mr-3"></i>
+                    <span>Customers</span>
+                </a>
+                <a href="#" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-xl transition-all duration-200" data-section="staff">
+                    <i class="fas fa-user-tie mr-3"></i>
+                    <span>Staff</span>
+                </a>
+                <a href="#" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-xl transition-all duration-200" data-section="services">
+                    <i class="fas fa-cut mr-3"></i>
+                    <span>Services</span>
+                </a>
+                <a href="#" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-xl transition-all duration-200" data-section="finances">
+                    <i class="fas fa-dollar-sign mr-3"></i>
+                    <span>Finances</span>
+                </a>
+                <a href="#" class="flex items-center px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-xl transition-all duration-200" data-section="reports">
+                    <i class="fas fa-chart-bar mr-3"></i>
+                    <span>Reports</span>
+                </a>
+            </div>
+        </nav>
+        
+        <!-- User Profile -->
+        <div class="p-4 border-t border-gray-100">
+            <div class="flex items-center">
+                <div class="w-10 h-10 bg-apple-blue rounded-full flex items-center justify-center text-white font-semibold">
+                    JD
+                </div>
+                <div class="ml-3">
+                    <p class="text-sm font-medium" data-bind="user.name">John Doe</p>
+                    <p class="text-xs text-gray-500">Shop Owner</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: Sidebar -->
+
+    <!-- @COMPONENT: MainContent [main content area with different sections] -->
+    <div class="flex-1 flex flex-col overflow-hidden">
+        
+        <!-- Header -->
+        <header class="bg-white border-b border-gray-200 px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-2xl font-bold text-apple-dark" id="page-title">Dashboard</h2>
+                    <p class="text-gray-500 text-sm" id="page-subtitle">Overview of your barber shop</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="p-2 hover:bg-gray-100 rounded-lg transition-colors duration-200">
+                        <i class="fas fa-bell text-gray-600"></i>
+                    </button>
+                    <button class="bg-apple-blue text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors duration-200">
+                        <i class="fas fa-plus mr-2"></i>
+                        New Appointment
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <main class="flex-1 overflow-x-hidden overflow-y-auto bg-apple-gray p-6">
+            
+            <!-- @SECTION: Dashboard -->
+            <div id="dashboard-section" class="section-content">
+                <!-- KPI Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white rounded-xl p-6 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Today's Revenue</p>
+                                <p class="text-2xl font-bold text-apple-green" data-bind="metrics.todayRevenue">$1,245</p>
+                            </div>
+                            <div class="w-12 h-12 bg-apple-green bg-opacity-10 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-dollar-sign text-apple-green"></i>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-400 mt-2">↑ 12% from yesterday</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-6 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Appointments</p>
+                                <p class="text-2xl font-bold text-apple-blue" data-bind="metrics.todayAppointments">28</p>
+                            </div>
+                            <div class="w-12 h-12 bg-apple-blue bg-opacity-10 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-calendar text-apple-blue"></i>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-400 mt-2">6 remaining today</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-6 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">New Customers</p>
+                                <p class="text-2xl font-bold text-apple-orange" data-bind="metrics.newCustomers">12</p>
+                            </div>
+                            <div class="w-12 h-12 bg-apple-orange bg-opacity-10 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-user-plus text-apple-orange"></i>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-400 mt-2">This week</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-6 shadow-sm">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-500 text-sm">Monthly Profit</p>
+                                <p class="text-2xl font-bold text-apple-dark" data-bind="metrics.monthlyProfit">$18,430</p>
+                            </div>
+                            <div class="w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center">
+                                <i class="fas fa-chart-line text-gray-600"></i>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-400 mt-2">↑ 8% from last month</p>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                    <!-- Revenue Chart -->
+                    <div class="lg:col-span-2 bg-white rounded-xl p-6 shadow-sm">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-semibold">Revenue Trend</h3>
+                            <select class="text-sm border border-gray-200 rounded-lg px-3 py-1">
+                                <option>Last 7 days</option>
+                                <option>Last 30 days</option>
+                                <option>Last 90 days</option>
+                            </select>
+                        </div>
+                        <!-- Modern barber shop interior with clean design and professional equipment -->
+                        <div class="h-64 bg-gradient-to-r from-apple-blue to-apple-green bg-opacity-10 rounded-xl flex items-center justify-center">
+                            <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=300" alt="Business dashboard charts" class="rounded-xl shadow-lg w-full h-full object-cover opacity-80" />
+                            <div class="absolute inset-0 bg-white bg-opacity-90 rounded-xl flex items-center justify-center">
+                                <p class="text-gray-500"><!-- @FUNCTIONALITY: Interactive revenue chart using Chart.js --></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Top Services -->
+                    <div class="bg-white rounded-xl p-6 shadow-sm">
+                        <h3 class="text-lg font-semibold mb-6">Popular Services</h3>
+                        <div class="space-y-4">
+                            <!-- @MAP: services.map(service => ( -->
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-apple-blue bg-opacity-10 rounded-lg flex items-center justify-center mr-3">
+                                        <i class="fas fa-cut text-apple-blue text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-sm" data-bind="service.name">Haircut & Style</p>
+                                        <p class="text-xs text-gray-500" data-bind="service.bookings">124 bookings</p>
+                                    </div>
+                                </div>
+                                <span class="text-sm font-semibold text-apple-green" data-bind="service.revenue">$3,720</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-apple-orange bg-opacity-10 rounded-lg flex items-center justify-center mr-3">
+                                        <i class="fas fa-spa text-apple-orange text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-sm">Beard Trim</p>
+                                        <p class="text-xs text-gray-500">89 bookings</p>
+                                    </div>
+                                </div>
+                                <span class="text-sm font-semibold text-apple-green">$1,780</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-apple-green bg-opacity-10 rounded-lg flex items-center justify-center mr-3">
+                                        <i class="fas fa-scissors text-apple-green text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-sm">Hair Wash</p>
+                                        <p class="text-xs text-gray-500">67 bookings</p>
+                                    </div>
+                                </div>
+                                <span class="text-sm font-semibold text-apple-green">$1,005</span>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="bg-white rounded-xl p-6 shadow-sm">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-semibold">Recent Activity</h3>
+                        <button class="text-apple-blue text-sm hover:underline">View All</button>
+                    </div>
+                    <div class="space-y-4">
+                        <!-- @MAP: activities.map(activity => ( -->
+                        <div class="flex items-center justify-between py-3 border-b border-gray-100 last:border-0">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-apple-green rounded-full flex items-center justify-center text-white text-sm font-semibold mr-3">
+                                    JD
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium" data-bind="activity.customer">John Doe completed haircut</p>
+                                    <p class="text-xs text-gray-500" data-bind="activity.time">2 minutes ago</p>
+                                </div>
+                            </div>
+                            <span class="text-sm font-semibold text-apple-green" data-bind="activity.amount">+$45</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between py-3 border-b border-gray-100 last:border-0">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-apple-blue rounded-full flex items-center justify-center text-white text-sm font-semibold mr-3">
+                                    MS
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium">Mike Smith booked appointment</p>
+                                    <p class="text-xs text-gray-500">5 minutes ago</p>
+                                </div>
+                            </div>
+                            <span class="text-sm text-gray-500">Tomorrow 2:00 PM</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between py-3 border-b border-gray-100 last:border-0">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-apple-orange rounded-full flex items-center justify-center text-white text-sm font-semibold mr-3">
+                                    RP
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium">Robert Parker completed beard trim</p>
+                                    <p class="text-xs text-gray-500">15 minutes ago</p>
+                                </div>
+                            </div>
+                            <span class="text-sm font-semibold text-apple-green">+$25</span>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- @SECTION: Appointments -->
+            <div id="appointments-section" class="section-content hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Calendar View -->
+                    <div class="lg:col-span-2 bg-white rounded-xl p-6 shadow-sm">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-semibold">Appointment Calendar</h3>
+                            <div class="flex items-center space-x-2">
+                                <button class="px-3 py-1 text-sm bg-apple-blue text-white rounded-lg">Today</button>
+                                <button class="px-3 py-1 text-sm text-gray-600 hover:bg-gray-100 rounded-lg">Week</button>
+                                <button class="px-3 py-1 text-sm text-gray-600 hover:bg-gray-100 rounded-lg">Month</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Calendar Grid -->
+                        <div class="grid grid-cols-7 gap-2 mb-4">
+                            <!-- Calendar header -->
+                            <div class="text-center text-sm font-medium text-gray-500 py-2">Sun</div>
+                            <div class="text-center text-sm font-medium text-gray-500 py-2">Mon</div>
+                            <div class="text-center text-sm font-medium text-gray-500 py-2">Tue</div>
+                            <div class="text-center text-sm font-medium text-gray-500 py-2">Wed</div>
+                            <div class="text-center text-sm font-medium text-gray-500 py-2">Thu</div>
+                            <div class="text-center text-sm font-medium text-gray-500 py-2">Fri</div>
+                            <div class="text-center text-sm font-medium text-gray-500 py-2">Sat</div>
+                            
+                            <!-- Calendar days -->
+                            <!-- @MAP: calendarDays.map(day => ( -->
+                            <div class="aspect-square border border-gray-100 rounded-lg p-2 text-sm hover:bg-gray-50 cursor-pointer">
+                                <div class="text-gray-700">15</div>
+                                <div class="w-2 h-2 bg-apple-blue rounded-full mt-1"></div>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+                        
+                        <!-- Professional barber tools arranged on a clean counter -->
+                        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=200" alt="Professional barber tools" class="rounded-xl shadow-lg w-full h-32 object-cover opacity-50" />
+                    </div>
+                    
+                    <!-- Today's Appointments -->
+                    <div class="bg-white rounded-xl p-6 shadow-sm">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-semibold">Today's Schedule</h3>
+                            <span class="text-sm text-gray-500">March 15, 2024</span>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <!-- @MAP: todayAppointments.map(appointment => ( -->
+                            <div class="border border-gray-100 rounded-lg p-4 hover:shadow-sm transition-shadow">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-sm font-medium text-apple-blue" data-bind="appointment.time">9:00 AM</span>
+                                    <span class="text-xs bg-apple-green bg-opacity-10 text-apple-green px-2 py-1 rounded-full" data-bind="appointment.status">Confirmed</span>
+                                </div>
+                                <p class="font-medium text-sm" data-bind="appointment.customer">Alex Johnson</p>
+                                <p class="text-xs text-gray-500" data-bind="appointment.service">Haircut & Beard Trim</p>
+                                <p class="text-xs text-gray-500" data-bind="appointment.staff">with Marcus</p>
+                                
+                                <div class="flex items-center justify-between mt-3">
+                                    <span class="text-sm font-semibold text-apple-green" data-bind="appointment.price">$65</span>
+                                    <div class="flex space-x-2">
+                                        <button class="text-apple-blue text-xs hover:underline" data-event="click:editAppointment">Edit</button>
+                                        <button class="text-apple-red text-xs hover:underline" data-event="click:cancelAppointment">Cancel</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="border border-gray-100 rounded-lg p-4 hover:shadow-sm transition-shadow">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-sm font-medium text-apple-blue">10:30 AM</span>
+                                    <span class="text-xs bg-apple-orange bg-opacity-10 text-apple-orange px-2 py-1 rounded-full">In Progress</span>
+                                </div>
+                                <p class="font-medium text-sm">David Miller</p>
+                                <p class="text-xs text-gray-500">Hair Wash & Style</p>
+                                <p class="text-xs text-gray-500">with Sarah</p>
+                                
+                                <div class="flex items-center justify-between mt-3">
+                                    <span class="text-sm font-semibold text-apple-green">$35</span>
+                                    <div class="flex space-x-2">
+                                        <button class="text-apple-blue text-xs hover:underline">Complete</button>
+                                        <button class="text-apple-red text-xs hover:underline">Cancel</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- @SECTION: Customers -->
+            <div id="customers-section" class="section-content hidden">
+                <div class="bg-white rounded-xl shadow-sm">
+                    <!-- Header -->
+                    <div class="p-6 border-b border-gray-100">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-lg font-semibold">Customer Database</h3>
+                            <div class="flex items-center space-x-3">
+                                <div class="relative">
+                                    <input type="text" placeholder="Search customers..." class="pl-10 pr-4 py-2 border border-gray-200 rounded-lg text-sm w-64">
+                                    <i class="fas fa-search absolute left-3 top-2.5 text-gray-400 text-sm"></i>
+                                </div>
+                                <button class="bg-apple-blue text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-600 transition-colors">
+                                    <i class="fas fa-plus mr-2"></i>Add Customer
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Customer List -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Customer</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Contact</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Last Visit</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Total Spent</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Visits</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <!-- @MAP: customers.map(customer => ( -->
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center">
+                                            <div class="w-10 h-10 bg-apple-blue rounded-full flex items-center justify-center text-white font-semibold text-sm mr-3">
+                                                AJ
+                                            </div>
+                                            <div>
+                                                <p class="font-medium text-sm" data-bind="customer.name">Alex Johnson</p>
+                                                <p class="text-xs text-gray-500" data-bind="customer.preferences">Prefers: Short cuts, Beard trim</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <p class="text-sm" data-bind="customer.phone">+1 (555) 123-4567</p>
+                                        <p class="text-xs text-gray-500" data-bind="customer.email">alex@email.com</p>
+                                    </td>
+                                    <td class="px-6 py-4 text-sm" data-bind="customer.lastVisit">Mar 10, 2024</td>
+                                    <td class="px-6 py-4 text-sm font-semibold text-apple-green" data-bind="customer.totalSpent">$1,250</td>
+                                    <td class="px-6 py-4 text-sm" data-bind="customer.visits">18 visits</td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex space-x-2">
+                                            <button class="text-apple-blue text-xs hover:underline" data-event="click:viewCustomer">View</button>
+                                            <button class="text-apple-blue text-xs hover:underline" data-event="click:bookAppointment">Book</button>
+                                            <button class="text-gray-500 text-xs hover:underline" data-event="click:editCustomer">Edit</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- @END_MAP )) -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- @SECTION: Finances -->
+            <div id="finances-section" class="section-content hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                    <!-- Income Summary -->
+                    <div class="bg-white rounded-xl p-6 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-apple-green">Income</h3>
+                            <i class="fas fa-arrow-up text-apple-green"></i>
+                        </div>
+                        <p class="text-3xl font-bold text-apple-green mb-2" data-bind="finance.monthlyIncome">$24,590</p>
+                        <p class="text-sm text-gray-500">This month</p>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex justify-between text-sm">
+                                <span>Services</span>
+                                <span data-bind="finance.servicesIncome">$22,100</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>Products</span>
+                                <span data-bind="finance.productsIncome">$2,490</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Expenses Summary -->
+                    <div class="bg-white rounded-xl p-6 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-apple-red">Expenses</h3>
+                            <i class="fas fa-arrow-down text-apple-red"></i>
+                        </div>
+                        <p class="text-3xl font-bold text-apple-red mb-2" data-bind="finance.monthlyExpenses">$8,430</p>
+                        <p class="text-sm text-gray-500">This month</p>
+                        <div class="mt-4 space-y-2">
+                            <div class="flex justify-between text-sm">
+                                <span>Staff Salaries</span>
+                                <span data-bind="finance.salariesExpense">$6,200</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>Utilities</span>
+                                <span data-bind="finance.utilitiesExpense">$1,230</span>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <span>Supplies</span>
+                                <span data-bind="finance.suppliesExpense">$1,000</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Net Profit -->
+                    <div class="bg-white rounded-xl p-6 shadow-sm">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-lg font-semibold text-apple-dark">Net Profit</h3>
+                            <i class="fas fa-chart-line text-apple-blue"></i>
+                        </div>
+                        <p class="text-3xl font-bold text-apple-blue mb-2" data-bind="finance.netProfit">$16,160</p>
+                        <p class="text-sm text-gray-500">65.7% margin</p>
+                        <div class="mt-4">
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-apple-blue h-2 rounded-full" style="width: 66%"></div>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-1">Profit margin trend</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Recent Transactions -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-xl p-6 shadow-sm">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-semibold">Recent Income</h3>
+                            <button class="text-apple-blue text-sm hover:underline">View All</button>
+                        </div>
+                        <div class="space-y-4">
+                            <!-- @MAP: recentIncome.map(income => ( -->
+                            <div class="flex items-center justify-between py-3 border-b border-gray-100 last:border-0">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-apple-green bg-opacity-10 rounded-lg flex items-center justify-center mr-3">
+                                        <i class="fas fa-dollar-sign text-apple-green text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-sm" data-bind="income.description">Haircut - Alex Johnson</p>
+                                        <p class="text-xs text-gray-500" data-bind="income.time">2 hours ago</p>
+                                    </div>
+                                </div>
+                                <span class="text-sm font-semibold text-apple-green" data-bind="income.amount">+$45</span>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-6 shadow-sm">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-semibold">Recent Expenses</h3>
+                            <button class="bg-apple-blue text-white px-3 py-1 rounded-lg text-sm">
+                                <i class="fas fa-plus mr-1"></i>Add Expense
+                            </button>
+                        </div>
+                        <div class="space-y-4">
+                            <!-- @MAP: recentExpenses.map(expense => ( -->
+                            <div class="flex items-center justify-between py-3 border-b border-gray-100 last:border-0">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-apple-red bg-opacity-10 rounded-lg flex items-center justify-center mr-3">
+                                        <i class="fas fa-receipt text-apple-red text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium text-sm" data-bind="expense.description">Hair Products - Wholesale</p>
+                                        <p class="text-xs text-gray-500" data-bind="expense.category">Supplies • 3 hours ago</p>
+                                    </div>
+                                </div>
+                                <span class="text-sm font-semibold text-apple-red" data-bind="expense.amount">-$245</span>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- @SECTION: Reports -->
+            <div id="reports-section" class="section-content hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <!-- Customer Behavior Chart -->
+                    <div class="bg-white rounded-xl p-6 shadow-sm">
+                        <h3 class="text-lg font-semibold mb-6">Customer Visit Patterns</h3>
+                        <!-- Business dashboard charts showing analytics and performance metrics -->
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=300" alt="Business dashboard charts" class="rounded-xl shadow-lg w-full h-48 object-cover" />
+                        <!-- @FUNCTIONALITY: Customer visit frequency analysis chart -->
+                    </div>
+                    
+                    <!-- Service Performance -->
+                    <div class="bg-white rounded-xl p-6 shadow-sm">
+                        <h3 class="text-lg font-semibold mb-6">Service Performance</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="font-medium">Haircut & Style</p>
+                                    <p class="text-sm text-gray-500">Average duration: 45 min</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-semibold text-apple-green">$3,720</p>
+                                    <p class="text-sm text-gray-500">124 bookings</p>
+                                </div>
+                            </div>
+                            
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-apple-green h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                            
+                            <!-- More services would be mapped here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Detailed Analytics -->
+                <div class="bg-white rounded-xl p-6 shadow-sm">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-semibold">Business Analytics</h3>
+                        <select class="border border-gray-200 rounded-lg px-3 py-2 text-sm">
+                            <option>Last 30 days</option>
+                            <option>Last 90 days</option>
+                            <option>Last year</option>
+                        </select>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="text-center">
+                            <p class="text-2xl font-bold text-apple-blue" data-bind="analytics.avgCustomerValue">$127</p>
+                            <p class="text-sm text-gray-500">Avg. Customer Value</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-2xl font-bold text-apple-green" data-bind="analytics.customerRetention">78%</p>
+                            <p class="text-sm text-gray-500">Customer Retention</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-2xl font-bold text-apple-orange" data-bind="analytics.bookingConversion">92%</p>
+                            <p class="text-sm text-gray-500">Booking Conversion</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Modern barber shop interior with sleek furniture and equipment -->
+                    <div class="mt-6 rounded-xl overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&h=300" alt="Modern barber shop interior" class="w-full h-48 object-cover" />
+                    </div>
+                </div>
+            </div>
+            
+        </main>
+    </div>
+    <!-- @END_COMPONENT: MainContent -->
+
+</div>
+<!-- @END_COMPONENT: Layout -->
+
+<script>
+(function() {
+    // Navigation functionality
+    const navLinks = document.querySelectorAll('[data-section]');
+    const sections = document.querySelectorAll('.section-content');
+    const pageTitle = document.getElementById('page-title');
+    const pageSubtitle = document.getElementById('page-subtitle');
+    
+    const sectionData = {
+        dashboard: {
+            title: 'Dashboard',
+            subtitle: 'Overview of your barber shop'
+        },
+        appointments: {
+            title: 'Appointments',
+            subtitle: 'Manage your booking schedule'
+        },
+        customers: {
+            title: 'Customers',
+            subtitle: 'Customer database and profiles'
+        },
+        staff: {
+            title: 'Staff',
+            subtitle: 'Team management and schedules'
+        },
+        services: {
+            title: 'Services',
+            subtitle: 'Service catalog and pricing'
+        },
+        finances: {
+            title: 'Finances',
+            subtitle: 'Income, expenses, and profitability'
+        },
+        reports: {
+            title: 'Reports',
+            subtitle: 'Analytics and business insights'
+        }
+    };
+    
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const targetSection = this.getAttribute('data-section');
+            
+            // Update active navigation
+            navLinks.forEach(nav => nav.classList.remove('bg-apple-blue', 'text-white'));
+            navLinks.forEach(nav => nav.classList.add('text-gray-700', 'hover:bg-gray-100'));
+            
+            this.classList.remove('text-gray-700', 'hover:bg-gray-100');
+            this.classList.add('bg-apple-blue', 'text-white');
+            
+            // Show target section
+            sections.forEach(section => section.classList.add('hidden'));
+            document.getElementById(`${targetSection}-section`).classList.remove('hidden');
+            
+            // Update page title and subtitle
+            const data = sectionData[targetSection];
+            pageTitle.textContent = data.title;
+            pageSubtitle.textContent = data.subtitle;
+        });
+    });
+    
+    // TODO: Implement appointment booking, customer management, financial tracking
+    // TODO: Add real-time data updates and chart functionality
+    // TODO: Implement form validation and data persistence
+    
+})();
+</script>
+
+</body>
+</html>
